@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多言語翻訳アプリ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 多言語翻訳アプリ</h1>
+            <p class="subtitle">日本語 ⇔ 英語・韓国語の翻訳と画像OCR機能</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="translate">テキスト翻訳</button>
+            <button class="tab-button" data-tab="ocr">画像OCR</button>
+        </div>
+
+        <!-- テキスト翻訳タブ -->
+        <div id="translate-tab" class="tab-content active">
+            <div class="translation-section">
+                <div class="input-section">
+                    <div class="lang-selector">
+                        <label>翻訳元:</label>
+                        <select id="source-lang">
+                            <option value="auto">自動検出</option>
+                            <option value="ja">日本語</option>
+                            <option value="en">英語</option>
+                            <option value="ko">韓国語</option>
+                        </select>
+                    </div>
+                    <textarea id="source-text" placeholder="翻訳したいテキストを入力してください..."></textarea>
+                    <div class="button-group">
+                        <button id="translate-btn" class="btn btn-primary">翻訳する</button>
+                        <button id="clear-btn" class="btn btn-secondary">クリア</button>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="lang-selector">
+                        <label>翻訳先:</label>
+                        <select id="target-lang">
+                            <option value="ja">日本語</option>
+                            <option value="en">英語</option>
+                            <option value="ko">韓国語</option>
+                        </select>
+                    </div>
+                    <div id="translated-text" class="output-text"></div>
+                    <button id="copy-btn" class="btn btn-secondary" style="display: none;">コピー</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 画像OCRタブ -->
+        <div id="ocr-tab" class="tab-content">
+            <div class="ocr-section">
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="image-input" accept="image/png,image/jpeg,image/jpg" style="display: none;">
+                    <div class="upload-content">
+                        <div class="upload-icon">📷</div>
+                        <p>画像をドラッグ&ドロップまたはクリックして選択</p>
+                        <p class="upload-hint">対応形式: PNG, JPG, JPEG（最大1MB）</p>
+                    </div>
+                </div>
+
+                <div id="image-preview" class="image-preview" style="display: none;">
+                    <img id="preview-img" src="" alt="プレビュー">
+                    <button id="remove-image-btn" class="btn btn-danger">画像を削除</button>
+                </div>
+
+                <button id="ocr-btn" class="btn btn-primary" style="display: none;">文字を認識して日本語に変換</button>
+
+                <div id="ocr-results" class="ocr-results" style="display: none;">
+                    <div class="result-section">
+                        <h3>認識されたテキスト:</h3>
+                        <div id="detected-text" class="output-text"></div>
+                    </div>
+                    <div class="result-section">
+                        <h3>日本語訳:</h3>
+                        <div id="ocr-translated-text" class="output-text"></div>
+                    </div>
+                    <button id="copy-ocr-btn" class="btn btn-secondary">結果をコピー</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>処理中...</p>
+        </div>
+
+        <div id="error-message" class="error-message" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
